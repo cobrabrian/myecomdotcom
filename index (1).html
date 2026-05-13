@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>土生良物 TuSheng — 從土地到餐桌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════
+       CSS CUSTOM PROPERTIES
+    ═══════════════════════════════ */
+    :root {
+      --green-deep:    #2E4A2F;
+      --green-mid:     #4A7C59;
+      --green-light:   #8EB89A;
+      --cream:         #F7F0E3;
+      --cream-dark:    #EDE3CF;
+      --terracotta:    #C8784A;
+      --terracotta-d:  #A35E34;
+      --ink:           #1C1C1A;
+      --ink-soft:      #4A4A46;
+      --white:         #FAFAF5;
+      --grain-opacity: 0.035;
+
+      --font-serif:    'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-display:  'Cormorant Garamond', 'Noto Serif TC', serif;
+      --font-sans:     'Noto Sans TC', sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* ═══════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ═══════════════════════════════
+       GRAIN OVERLAY
+    ═══════════════════════════════ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ═══════════════════════════════
+       NAVBAR
+    ═══════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease-in-out), box-shadow 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(250,250,245,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+    .nav__logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav__logo-zh {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--green-deep);
+      letter-spacing: 0.12em;
+    }
+    .nav__logo-en {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      color: var(--green-mid);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+    .nav__links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav__links a {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.3s;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--terracotta);
+      transition: width 0.3s var(--ease-out-expo);
+    }
+    .nav__links a:hover { color: var(--green-deep); }
+    .nav__links a:hover::after { width: 100%; }
+
+    .nav__right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .nav__cart {
+      position: relative;
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .nav__cart:hover { background: var(--cream-dark); }
+    .nav__cart svg { width: 22px; height: 22px; stroke: var(--green-deep); fill: none; stroke-width: 1.5; }
+    .nav__cart-badge {
+      position: absolute;
+      top: 4px; right: 4px;
+      width: 16px; height: 16px;
+      background: var(--terracotta);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(0);
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+    .nav__cart-badge.visible { transform: scale(1); }
+    .nav__cart-badge.bump { animation: badge-bump 0.4s var(--ease-out-expo); }
+    @keyframes badge-bump {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.6); }
+      100% { transform: scale(1); }
+    }
+
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      padding: 4px;
+    }
+    .nav__hamburger span {
+      display: block;
+      height: 1.5px;
+      background: var(--green-deep);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1587402092301-725e37c410be?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.08);
+      animation: hero-zoom 12s var(--ease-out-expo) forwards;
+    }
+    @keyframes hero-zoom {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0); }
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(22,38,23,0.72) 0%,
+        rgba(22,38,23,0.35) 60%,
+        transparent 100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 8%;
+      max-width: 720px;
+      opacity: 0;
+      animation: hero-rise 1.2s 0.4s var(--ease-out-expo) forwards;
+    }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero__season {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 1.2rem;
+      border-left: 2px solid var(--terracotta);
+      padding-left: 0.8rem;
+    }
+    .hero__title {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--cream);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+    }
+    .hero__title em {
+      font-style: normal;
+      color: #E8C99A;
+    }
+    .hero__subtitle {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 1rem;
+      color: rgba(247,240,227,0.8);
+      margin-bottom: 2.4rem;
+      max-width: 420px;
+      line-height: 1.9;
+    }
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .hero__cta:hover {
+      background: var(--terracotta-d);
+      transform: translateY(-2px);
+    }
+    .hero__cta svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease-out-expo); }
+    .hero__cta:hover svg { transform: translateX(4px); }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.7;
+      animation: hero-rise 1.2s 1s var(--ease-out-expo) forwards;
+    }
+    .hero__scroll span {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: var(--cream);
+      animation: scroll-line 1.8s ease-in-out infinite;
+      transform-origin: top;
+    }
+    @keyframes scroll-line {
+      0%,100% { transform: scaleY(0.2); opacity: 0.3; }
+      50%      { transform: scaleY(1);   opacity: 1;   }
+    }
+
+    /* ═══════════════════════════════
+       TRUST BAND
+    ═══════════════════════════════ */
+    .trust {
+      background: var(--green-deep);
+      padding: 4.5rem 8%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+    .trust__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+    .trust__icon {
+      width: 56px; height: 56px;
+      border: 1px solid rgba(142,184,154,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trust__icon svg { width: 26px; height: 26px; stroke: var(--green-light); fill: none; stroke-width: 1.5; }
+    .trust__title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+    }
+    .trust__desc {
+      font-size: 0.82rem;
+      color: var(--green-light);
+      line-height: 1.8;
+    }
+
+    /* ═══════════════════════════════
+       SECTION HEADER
+    ═══════════════════════════════ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-header__eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.8rem;
+    }
+    .section-header__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--green-deep);
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+    .section-header__line {
+      width: 40px;
+      height: 2px;
+      background: var(--terracotta);
+      margin: 1.2rem auto 0;
+    }
+
+    /* ═══════════════════════════════
+       PRODUCTS
+    ═══════════════════════════════ */
+    .products {
+      padding: 6rem 8%;
+      background: var(--cream);
+    }
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: box-shadow 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+    }
+    .product-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card:hover {
+      box-shadow: 0 16px 48px rgba(46,74,47,0.14);
+      transform: translateY(-4px);
+    }
+    .product-card.sold-out { opacity: 0.7; }
+
+    .product-card__img-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .product-card__img-wrap img {
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .product-card:hover .product-card__img-wrap img { transform: scale(1.06); }
+
+    .product-card__origin {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(46,74,47,0.85);
+      color: var(--cream);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      padding: 3px 10px;
+      border-radius: 1px;
+    }
+    .product-card__sold-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(28,28,26,0.55);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-card__sold-badge span {
+      font-family: var(--font-serif);
+      color: #fff;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 0.4rem 1.2rem;
+    }
+
+    .product-card__body {
+      padding: 1.4rem 1.6rem 1.6rem;
+    }
+    .product-card__season {
+      font-size: 0.7rem;
+      color: var(--green-mid);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+    .product-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.06em;
+    }
+    .product-card__desc {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-card__price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
+    }
+    .product-card__price small {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      margin-left: 2px;
+    }
+
+    .btn-add {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--green-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-add:hover { background: var(--green-mid); transform: scale(1.03); }
+    .btn-add:active { transform: scale(0.97); }
+    .btn-add svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .btn-add:disabled { background: #ccc; cursor: default; transform: none; }
+
+    /* ═══════════════════════════════
+       STORY SECTION
+    ═══════════════════════════════ */
+    .stories {
+      padding: 6rem 8%;
+      background: var(--white);
+    }
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+    .story:last-child { margin-bottom: 0; }
+    .story--reverse .story__img { order: 2; }
+    .story--reverse .story__text { order: 1; }
+
+    .story__img-wrap {
+      position: relative;
+      height: 420px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .story__img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 60%;
+      height: 60%;
+      border: 1.5px solid var(--cream-dark);
+      z-index: -1;
+      border-radius: 2px;
+    }
+    .story--reverse .story__img-wrap::before {
+      right: auto; left: -12px;
+    }
+
+    .story__eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+    }
+    .story__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--green-deep);
+      margin-bottom: 1.2rem;
+      line-height: 1.4;
+      letter-spacing: 0.06em;
+    }
+    .story__body {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 2;
+      margin-bottom: 1.8rem;
+    }
+    .story__quote {
+      border-left: 2px solid var(--terracotta);
+      padding-left: 1.2rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--green-deep);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════
+       SEASONAL BANNER
+    ═══════════════════════════════ */
+    .seasonal {
+      position: relative;
+      padding: 7rem 8%;
+      background: url('https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=1600&q=75') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .seasonal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(46,74,47,0.82);
+    }
+    .seasonal__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .seasonal__eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 1rem;
+    }
+    .seasonal__title {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+    .seasonal__desc {
+      font-size: 0.9rem;
+      color: rgba(247,240,227,0.8);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--cream);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      border-radius: 2px;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-outline:hover { background: var(--cream); color: var(--green-deep); }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    .footer {
+      background: var(--ink);
+      padding: 5rem 8% 3rem;
+      color: rgba(247,240,227,0.65);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+    .footer__logo-zh {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--cream);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+    .footer__logo-en {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 1.2rem;
+    }
+    .footer__tagline {
+      font-size: 0.82rem;
+      line-height: 1.9;
+      max-width: 280px;
+    }
+    .footer__heading {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .footer__links a {
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--cream); }
+    .footer__bottom {
+      border-top: 1px solid rgba(247,240,227,0.12);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+    .footer__socials {
+      display: flex; gap: 1rem;
+    }
+    .footer__socials a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(247,240,227,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer__socials a:hover { border-color: var(--green-light); background: rgba(142,184,154,0.1); }
+    .footer__socials svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* ═══════════════════════════════
+       CART SIDEBAR
+    ═══════════════════════════════ */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      pointer-events: none;
+    }
+    .cart-overlay.open { pointer-events: all; }
+    .cart-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28,28,26,0.5);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-in-out);
+    }
+    .cart-overlay.open .cart-backdrop { opacity: 1; }
+
+    .cart-panel {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: min(420px, 100%);
+      background: var(--white);
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-out-expo);
+      display: flex; flex-direction: column;
+    }
+    .cart-overlay.open .cart-panel { transform: translateX(0); }
+
+    .cart-panel__header {
+      padding: 1.8rem 2rem;
+      border-bottom: 1px solid var(--cream-dark);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-panel__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      letter-spacing: 0.1em;
+    }
+    .cart-panel__close {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .cart-panel__close:hover { background: var(--cream-dark); }
+    .cart-panel__close svg { width: 18px; height: 18px; stroke: var(--ink); fill: none; stroke-width: 2; }
+
+    .cart-panel__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--ink-soft);
+    }
+    .cart-empty svg {
+      width: 56px; height: 56px;
+      stroke: var(--cream-dark);
+      fill: none; stroke-width: 1.2;
+      margin: 0 auto 1rem;
+    }
+    .cart-empty p { font-size: 0.9rem; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    .cart-item__img {
+      width: 72px; height: 72px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cart-item__name {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      margin-bottom: 0.2rem;
+    }
+    .cart-item__origin { font-size: 0.72rem; color: var(--green-mid); margin-bottom: 0.5rem; }
+    .cart-item__controls {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .cart-item__qty-btn {
+      width: 26px; height: 26px;
+      border: 1px solid var(--cream-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .cart-item__qty-btn:hover { background: var(--cream-dark); border-color: var(--green-light); }
+    .cart-item__qty { font-size: 0.9rem; font-weight: 500; min-width: 20px; text-align: center; }
+    .cart-item__price {
+      margin-left: auto;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      align-self: center;
+    }
+    .cart-item__remove {
+      font-size: 0.72rem;
+      color: #aaa;
+      margin-left: 0.5rem;
+      transition: color 0.2s;
+    }
+    .cart-item__remove:hover { color: #e74c3c; }
+
+    .cart-panel__footer {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .cart-subtotal {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.6rem;
+    }
+    .cart-total {
+      display: flex; justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+    }
+    .cart-total span:first-child {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+    .cart-total__amount {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+    .btn-checkout {
+      width: 100%;
+      padding: 1rem;
+      background: var(--green-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      border-radius: 2px;
+      transition: background 0.25s;
+    }
+    .btn-checkout:hover { background: var(--green-mid); }
+
+    /* ═══════════════════════════════
+       TOAST
+    ═══════════════════════════════ */
+    .toast-wrap {
+      position: fixed;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--green-deep);
+      color: var(--cream);
+      padding: 0.7rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════
+       MOBILE NAV MENU
+    ═══════════════════════════════ */
+    .mobile-menu {
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(250,250,245,0.97);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      padding: 1.5rem 8%;
+      transform: translateY(-110%);
+      transition: transform 0.4s var(--ease-out-expo);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      display: block;
+      padding: 0.8rem 0;
+      font-size: 1.1rem;
+      font-family: var(--font-serif);
+      color: var(--green-deep);
+      border-bottom: 1px solid var(--cream);
+      letter-spacing: 0.08em;
+    }
+
+    /* ═══════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 1024px) {
+      .products__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__hamburger { display: flex; }
+      .trust { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 8%; }
+      .products__grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .story { grid-template-columns: 1fr; gap: 2.5rem; }
+      .story--reverse .story__img,
+      .story--reverse .story__text { order: unset; }
+      .story__img-wrap { height: 280px; }
+      .footer__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer__bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hero__title { font-size: 2rem; }
+      .products { padding: 4rem 5%; }
+      .stories  { padding: 4rem 5%; }
+      .seasonal { padding: 4rem 5%; }
+      .footer   { padding: 4rem 5% 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════
+     NAVBAR
+════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__logo">
+    <span class="nav__logo-zh">土生良物</span>
+    <span class="nav__logo-en">TuSheng · Farm to Table</span>
+  </a>
+  <ul class="nav__links">
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#products">本季產品</a></li>
+    <li><a href="#stories">產地故事</a></li>
+    <li><a href="#contact">聯絡</a></li>
+  </ul>
+  <div class="nav__right">
+    <button class="nav__cart" id="cartBtn" aria-label="購物車">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="nav__cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="nav__hamburger" id="hamburger" aria-label="選單">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileMenu()">關於我們</a>
+  <a href="#products" onclick="closeMobileMenu()">本季產品</a>
+  <a href="#stories" onclick="closeMobileMenu()">產地故事</a>
+  <a href="#contact" onclick="closeMobileMenu()">聯絡</a>
+</div>
+
+<!-- ════════════════════
+     HERO
+════════════════════ -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <span class="hero__season">Spring–Summer 2025 · 春夏季</span>
+    <h1 class="hero__title">每一口，<br>都是一片<em>土地</em>的誠意</h1>
+    <p class="hero__subtitle">我們相信，真正的美味來自對土地的尊重。無農藥、不過度加工，只有農夫最真實的心意。</p>
+    <a href="#products" class="hero__cta">
+      探索本季產品
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     TRUST BAND
+════════════════════ -->
+<section class="trust" id="about">
+  <div class="trust__item fade-up">
+    <div class="trust__icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+    <div>
+      <h3 class="trust__title">嚴選無農藥</h3>
+      <p class="trust__desc">每一批產品皆通過第三方農藥檢驗，用最安心的方式守護你的餐桌</p>
+    </div>
+  </div>
+  <div class="trust__item fade-up" style="transition-delay:0.15s">
+    <div class="trust__icon">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h5l3 5v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div>
+      <h3 class="trust__title">產地直送冷鏈</h3>
+      <p class="trust__desc">從採收到送達，24 小時內完成冷鏈配送，鮮度如同親自到田邊採摘</p>
+    </div>
+  </div>
+  <div class="trust__item fade-up" style="transition-delay:0.3s">
+    <div class="trust__icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+    </div>
+    <div>
+      <h3 class="trust__title">限量季節珍品</h3>
+      <p class="trust__desc">順應節氣，不催化、不提早，只在最成熟的時刻才讓你嚐到最好的味道</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     PRODUCTS
+════════════════════ -->
+<section class="products" id="products">
+  <div class="section-header fade-up">
+    <span class="section-header__eyebrow">Spring · Summer 2025</span>
+    <h2 class="section-header__title">本季嚴選產品</h2>
+    <div class="section-header__line"></div>
+  </div>
+  <div class="products__grid" id="productsGrid"></div>
+</section>
+
+<!-- ════════════════════
+     STORIES
+════════════════════ -->
+<section class="stories" id="stories">
+  <div class="section-header fade-up">
+    <span class="section-header__eyebrow">Producer Stories</span>
+    <h2 class="section-header__title">產地的那一頁故事</h2>
+    <div class="section-header__line"></div>
+  </div>
+
+  <div class="story fade-up">
+    <div class="story__img">
+      <div class="story__img-wrap">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="霧峰水稻田" loading="lazy" />
+      </div>
+    </div>
+    <div class="story__text">
+      <p class="story__eyebrow">台中 · 霧峰區 · 水稻</p>
+      <h3 class="story__title">林大哥的米，<br>種了三十年的誠意</h3>
+      <p class="story__body">霧峰的夏天很長，日照充足，加上大肚溪的支流灌溉，這裡的米有一種別處沒有的飽滿甘甜。林大哥說，他不懂行銷，只懂讓土地好好呼吸。三十年如一日，施的是有機肥，澆的是山泉水。</p>
+      <p class="story__body">他的女兒回鄉接手後，開始用自然農法，讓田間重新出現了青蛙與螢火蟲。那一年，稻穗比以前更重了。</p>
+      <blockquote class="story__quote">「土地對你好，不是因為你強迫它，<br>是因為你願意等它。」</blockquote>
+    </div>
+  </div>
+
+  <div class="story story--reverse fade-up">
+    <div class="story__img">
+      <div class="story__img-wrap">
+        <img src="https://images.unsplash.com/photo-1518977676405-d4b6f57b4b6e?w=800&q=80" alt="梨山蔬菜" loading="lazy" />
+      </div>
+    </div>
+    <div class="story__text">
+      <p class="story__eyebrow">台中 · 梨山 · 高山蔬菜</p>
+      <h3 class="story__title">海拔兩千公尺上，<br>最冷的地方長出最甜的菜</h3>
+      <p class="story__body">梨山的冷，是那種早晨起床衣服會結霜的冷。陳阿嬤說，這種冷是蔬菜的禮物——高麗菜需要低溫才能把澱粉轉化成糖，葉片的脆甜不是施什麼肥能換來的，是老天爺給的。</p>
+      <p class="story__body">每顆高麗菜從種下到採收需要九十天，在山上，她幾乎不用農藥，因為高山的天然障壁讓害蟲難以抵達。這，是地理給予的庇護。</p>
+      <blockquote class="story__quote">「冷一點沒關係，<br>受過苦的，才會甜。」</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     SEASONAL BANNER
+════════════════════ -->
+<section class="seasonal" id="contact">
+  <div class="seasonal__inner fade-up">
+    <p class="seasonal__eyebrow">Newsletter · 訂閱農場通訊</p>
+    <h2 class="seasonal__title">跟著節氣，<br>吃最當令的食材</h2>
+    <p class="seasonal__desc">每個月寄一封信給你，說說這個月哪些產品正值巔峰，哪塊田發生了什麼故事，還有農夫媽媽的家常食譜。</p>
+    <a href="#" class="btn-outline" onclick="showToast('📮 感謝訂閱！我們會盡快與您聯絡。'); return false;">
+      訂閱農場通訊
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════
+     FOOTER
+════════════════════ -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__logo-zh">土生良物</div>
+      <div class="footer__logo-en">TuSheng · Farm to Table</div>
+      <p class="footer__tagline">我們相信食物的本質是誠實。從土地到餐桌，每一個環節都是對生命的尊重。</p>
+    </div>
+    <div>
+      <h4 class="footer__heading">探索</h4>
+      <ul class="footer__links">
+        <li><a href="#about">關於我們</a></li>
+        <li><a href="#products">本季產品</a></li>
+        <li><a href="#stories">產地故事</a></li>
+        <li><a href="#">合作農場</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer__heading">服務</h4>
+      <ul class="footer__links">
+        <li><a href="#">配送說明</a></li>
+        <li><a href="#">退換貨政策</a></li>
+        <li><a href="#">企業採購</a></li>
+        <li><a href="#">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2025 土生良物 TuSheng. All rights reserved.</span>
+    <div class="footer__socials">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" aria-label="Line">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5c0-4.5-4.5-8.2-10-8.2S1 7 1 11.5c0 4.1 3.6 7.5 8.5 8.1.3.1.8.2.9.5.1.3.1.6 0 .9l-.1.8c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.5-3.5 2.5-5.7z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════
+     CART SIDEBAR
+════════════════════ -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <div class="cart-panel">
+    <div class="cart-panel__header">
+      <h2 class="cart-panel__title">購物車</h2>
+      <button class="cart-panel__close" id="cartClose">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-panel__body" id="cartBody"></div>
+    <div class="cart-panel__footer" id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ════════════════════
+     JAVASCRIPT
+════════════════════ -->
+<script>
+// ──────────────────────────
+// PRODUCT DATA
+// ──────────────────────────
+const products = [
+  {
+    id: 1,
+    name: '霧峰有機米',
+    origin: '台中 · 霧峰',
+    season: '全年供應',
+    price: 380,
+    unit: '/ 2kg',
+    desc: '日照充足的霧峰盆地，搭配有機肥料，米粒飽滿Q彈，炊出的飯帶著淡淡甘甜。',
+    img: 'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=75',
+    sold: false
+  },
+  {
+    id: 2,
+    name: '梨山高麗菜',
+    origin: '台中 · 梨山',
+    season: '冬春限定',
+    price: 120,
+    unit: '/ 顆',
+    desc: '海拔兩千公尺高山種植，低溫慢熟，葉片厚實脆甜，生吃、炒食皆宜。',
+    img: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=600&q=75',
+    sold: false
+  },
+  {
+    id: 3,
+    name: '屏東黑珍珠蓮霧',
+    origin: '屏東 · 林邊',
+    season: '春季限定',
+    price: 450,
+    unit: '/ 禮盒 8入',
+    desc: '林邊黑珍珠，皮薄汁豐，甜度穩定在 16 度以上，是南臺灣最驕傲的水果名片。',
+    img: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=75',
+    sold: true
+  },
+  {
+    id: 4,
+    name: '阿里山高山茶',
+    origin: '嘉義 · 阿里山',
+    season: '春冬雙季',
+    price: 680,
+    unit: '/ 75g',
+    desc: '雲霧繚繞的茶園，茶湯金黃清亮，入喉回甘，每一口都像走進山林晨霧之中。',
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=75',
+    sold: false
+  },
+  {
+    id: 5,
+    name: '埔里香菇',
+    origin: '南投 · 埔里',
+    season: '秋冬限定',
+    price: 260,
+    unit: '/ 乾燥 150g',
+    desc: '埔里盆地四季溫差分明，菇傘厚實飽滿，乾燥後香氣濃郁，煮湯、炒菜皆百搭。',
+    img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=75',
+    sold: false
+  },
+  {
+    id: 6,
+    name: '大湖草莓',
+    origin: '苗栗 · 大湖',
+    season: '冬季限定',
+    price: 320,
+    unit: '/ 盒 500g',
+    desc: '大湖草莓鮮紅欲滴，甜中帶酸，香氣直衝。每年冬天只有短短三個月的甜蜜時光。',
+    img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&q=75',
+    sold: false
+  }
+];
+
+// ──────────────────────────
+// CART STATE
+// ──────────────────────────
+let cart = JSON.parse(localStorage.getItem('tusheng_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('tusheng_cart', JSON.stringify(cart));
+}
+
+function getCartCount() {
+  return cart.reduce((sum, i) => sum + i.qty, 0);
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+}
+
+// ──────────────────────────
+// RENDER PRODUCTS
+// ──────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map((p, idx) => `
+    <article class="product-card" data-id="${p.id}" style="transition-delay:${idx * 0.08}s">
+      <div class="product-card__img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <span class="product-card__origin">${p.origin}</span>
+        ${p.sold ? `<div class="product-card__sold-badge"><span>已售完</span></div>` : ''}
+      </div>
+      <div class="product-card__body">
+        <p class="product-card__season">${p.season}</p>
+        <h3 class="product-card__name">${p.name}</h3>
+        <p class="product-card__desc">${p.desc}</p>
+        <div class="product-card__footer">
+          <div class="product-card__price">
+            NT$ ${p.price.toLocaleString()}<small>${p.unit}</small>
+          </div>
+          <button class="btn-add" data-id="${p.id}" ${p.sold ? 'disabled' : ''}>
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            ${p.sold ? '缺貨中' : '加入購物車'}
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  // attach add-to-cart listeners
+  grid.querySelectorAll('.btn-add:not(:disabled)').forEach(btn => {
+    btn.addEventListener('click', () => addToCart(parseInt(btn.dataset.id)));
+  });
+}
+
+// ──────────────────────────
+// ADD TO CART
+// ──────────────────────────
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name: product.name, origin: product.origin, price: product.price, img: product.img, qty: 1 });
+  }
+  saveCart();
+  updateBadge(true);
+  showToast(`✓ 已加入：${product.name}`);
+  renderCartPanel();
+}
+
+function updateBadge(bump = false) {
+  const badge = document.getElementById('cartBadge');
+  const count = getCartCount();
+  badge.textContent = count;
+  badge.classList.toggle('visible', count > 0);
+  if (bump) {
+    badge.classList.remove('bump');
+    void badge.offsetWidth; // reflow
+    badge.classList.add('bump');
+  }
+}
+
+// ──────────────────────────
+// CART PANEL
+// ──────────────────────────
+function renderCartPanel() {
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    body.innerHTML = `
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <p>購物車目前是空的</p>
+      </div>`;
+    footer.innerHTML = '';
+    return;
+  }
+
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item" data-id="${item.id}">
+      <div class="cart-item__img">
+        <img src="${item.img}" alt="${item.name}" />
+      </div>
+      <div>
+        <p class="cart-item__name">${item.name}</p>
+        <p class="cart-item__origin">${item.origin}</p>
+        <div class="cart-item__controls">
+          <button class="cart-item__qty-btn" data-action="dec" data-id="${item.id}">−</button>
+          <span class="cart-item__qty">${item.qty}</span>
+          <button class="cart-item__qty-btn" data-action="inc" data-id="${item.id}">+</button>
+          <button class="cart-item__remove" data-action="rm" data-id="${item.id}">移除</button>
+          <span class="cart-item__price">NT$ ${(item.price * item.qty).toLocaleString()}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const total = getCartTotal();
+  footer.innerHTML = `
+    <div class="cart-subtotal"><span>小計 (${getCartCount()} 件)</span><span>NT$ ${total.toLocaleString()}</span></div>
+    <div class="cart-total"><span>合計</span><span class="cart-total__amount">NT$ ${total.toLocaleString()}</span></div>
+    <button class="btn-checkout" id="checkoutBtn">前往結帳 →</button>
+  `;
+
+  // qty controls
+  body.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id);
+      const action = btn.dataset.action;
+      const idx = cart.findIndex(i => i.id === id);
+      if (action === 'inc') cart[idx].qty++;
+      if (action === 'dec') { cart[idx].qty--; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+      if (action === 'rm') cart.splice(idx, 1);
+      saveCart();
+      updateBadge();
+      renderCartPanel();
+    });
+  });
+
+  document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+    showToast('🎉 感謝訂購！將跳轉至結帳頁面（示範用）');
+    closeCart();
+  });
+}
+
+// ──────────────────────────
+// CART OPEN / CLOSE
+// ──────────────────────────
+function openCart() {
+  renderCartPanel();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+// ──────────────────────────
+// NAVBAR SCROLL
+// ──────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ──────────────────────────
+// HAMBURGER
+// ──────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.querySelectorAll('span')[1].style.opacity = open ? '0' : '1';
+  hamburger.querySelectorAll('span')[0].style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : '';
+  hamburger.querySelectorAll('span')[2].style.transform = open ? 'rotate(-45deg) translate(5px, -5px)' : '';
+});
+function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+// ──────────────────────────
+// TOAST
+// ──────────────────────────
+function showToast(msg) {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  requestAnimationFrame(() => { requestAnimationFrame(() => el.classList.add('show')); });
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 400);
+  }, 2800);
+}
+
+// ──────────────────────────
+// INTERSECTION OBSERVER
+// ──────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Also observe product cards after render
+function observeCards() {
+  document.querySelectorAll('.product-card').forEach(el => observer.observe(el));
+}
+
+// ──────────────────────────
+// INIT
+// ──────────────────────────
+renderProducts();
+observeCards();
+updateBadge();
+</script>
+</body>
+</html>
